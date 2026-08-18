@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<section id="loginScreen" class="screen">
+
+    <div class="login-wrapper">
+
+        <div class="login-info">
+            <div class="brand-mark">SF</div>
+
+            <h1>Student Feedback<br>Management System</h1>
+
+            <p>
+                A smart platform for collecting,
+                managing and analysing student feedback.
+            </p>
+
+            <div class="feature-list">
+                <div>✓ Easy feedback submission</div>
+                <div>✓ Secure student access</div>
+                <div>✓ Admin feedback analysis</div>
+                <div>✓ Automated testing ready</div>
+            </div>
+        </div>
+
+        <div class="login-card">
+
+            <div class="login-tabs">
+                <button id="studentTab"
+                        class="tab active"
+                        onclick="showStudentLogin()">
+                    Student
+                </button>
+
+                <button id="adminTab"
+                        class="tab"
+                        onclick="showAdminLogin()">
+                    Admin
+                </button>
+            </div>
+
+            <!-- STUDENT LOGIN -->
+
+            <div id="studentLogin">
+
+                <span class="small-label">WELCOME BACK</span>
+
+                <h2>Student Login</h2>
+
+                <p class="form-description">
+                    Login to manage your feedback.
+                </p>
+
+                <label>Email</label>
+
+                <input
+                    id="studentEmail"
+                    type="email"
+                    placeholder="student@gmail.com">
+
+                <label>Password</label>
+
+                <input
+                    id="studentPassword"
+                    type="password"
+                    placeholder="Enter password">
+
+                <button class="main-btn"
+                        onclick="studentLogin()">
+                    Login →
+                </button>
+
+                <p class="register-text">
+                    New student?
+                    <a href="#" onclick="showRegister()">
+                        Create account
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- ADMIN LOGIN -->
+
+            <div id="adminLogin" class="hidden">
+
+                <span class="small-label">ADMINISTRATOR</span>
+
+                <h2>Admin Login</h2>
+
+                <p class="form-description">
+                    Manage students and feedback.
+                </p>
+
+                <label>Email</label>
+
+                <input
+                    id="adminEmail"
+                    type="email"
+                    placeholder="admin@gmail.com">
+
+                <label>Password</label>
+
+                <input
+                    id="adminPassword"
+                    type="password"
+                    placeholder="Enter password">
+
+                <button class="main-btn"
+                        onclick="adminLogin()">
+                    Admin Login →
+                </button>
+
+                <p class="demo-text">
+                    Demo: admin@gmail.com / admin123
+                </p>
+
+            </div>
+
+            <button class="theme-switch"
+                    onclick="toggleTheme()">
+                ☾ Change Theme
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= REGISTER ================= -->
+
+<section id="registerScreen" class="screen hidden">
+
+    <div class="register-card">
+
+        <div class="brand-mark small">
+            SF
+        </div>
+
+        <h1>Create Your Account</h1>
+
+        <p class="form-description">
+            Register as a student to submit feedback.
+        </p>
+
+        <div class="two-column">
+
+            <div>
+                <label>Student Name</label>
+
+                <input id="regName"
+                       placeholder="Enter full name">
+            </div>
+
+            <div>
+                <label>Register Number</label>
+
+                <input id="regNo"
+                       placeholder="Enter register number">
+            </div>
+
+        </div>
+
+        <label>Department</label>
+
+        <select id="regDepartment">
+
+            <option value="">
+                Select Department
+            </option>
+
+            <option>
+                Information Technology
+            </option>
+
+            <option>
+                Computer Science and Engineering
+            </option>
+
+            <option>
+                Electronics and Communication Engineering
+            </option>
+
+            <option>
+                Artificial Intelligence and Data Science
+            </option>
+
+        </select>
+
+
+        <label>Email</label>
+
+        <input id="regEmail"
+               type="email"
+               placeholder="student@gmail.com">
+
+
+        <div class="two-column">
+
+            <div>
+
+                <label>Password</label>
+
+                <input id="regPassword"
+                       type="password"
+                       placeholder="Create password">
+
+            </div>
+
+            <div>
+
+                <label>Confirm Password</label>
+
+                <input id="regConfirm"
+                       type="password"
+                       placeholder="Confirm password">
+
+            </div>
+
+        </div>
+
+
+        <button class="main-btn"
+                onclick="registerStudent()">
+            Create Account →
+        </button>
+
+        <p class="register-text">
+
+            Already registered?
+
+            <a href="#"
+               onclick="showLogin()">
+                Back to Login
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STUDENT DASHBOARD ================= -->
+
+<section id="studentDashboard" class="dashboard hidden">
+
+    <aside class="sidebar">
+
+        <div class="side-brand">
+            <div class="brand-mark">SF</div>
+            <div>
+                <strong>Student</strong>
+                <span>Feedback System</span>
+            </div>
+        </div>
+
+
+        <div class="side-menu">
+
+            <button class="side-item active"
+                    onclick="showStudentHome()">
+                <span>⌂</span>
+                Dashboard
+            </button>
+
+            <button class="side-item"
+                    onclick="showFeedbackForm()">
+                <span>★</span>
+                Give Feedback
+            </button>
+
+            <button class="side-item"
+                    onclick="showMyFeedback()">
+                <span>✓</span>
+                My Feedback
+            </button>
+
+            <button class="side-item"
+                    onclick="openProfile()">
+                <span>◉</span>
+                My Profile
+            </button>
+
+        </div>
+
+
+        <div class="side-bottom">
+
+            <button onclick="toggleTheme()">
+                ☾ Theme
+            </button>
+
+            <button onclick="logout()">
+                ⇥ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <!-- STUDENT HOME -->
+
+        <div id="studentHome">
+
+            <div class="top-heading">
+
+                <div>
+                    <span class="eyebrow">
+                        STUDENT PORTAL
+                    </span>
+
+                    <h1 id="welcomeStudent">
+                        Good Morning! 👋
+                    </h1>
+
+                    <p>
+                        Manage your academic feedback from one place.
+                    </p>
+                </div>
+
+                <div class="user-pill">
+                    <span>●</span>
+                    <b id="topStudentName">
+                        Student
+                    </b>
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE -->
+
+            <div class="profile-banner">
+
+                <div class="avatar" id="avatar">
+                    S
+                </div>
+
+                <div class="profile-main">
+
+                    <span>YOUR PROFILE</span>
+
+                    <h2 id="homeName">
+                        Student
+                    </h2>
+
+                    <p id="homeDepartment">
+                        Information Technology
+                    </p>
+
+                </div>
+
+                <button onclick="openProfile()">
+                    Edit Profile
+                </button>
+
+            </div>
+
+
+            <!-- FEATURE CARDS -->
+
+            <div class="section-title">
+                <span>QUICK ACTIONS</span>
+                <h2>What would you like to do?</h2>
+            </div>
+
+
+            <div class="feature-cards">
+
+                <div class="feature-card purple"
+                     onclick="showFeedbackForm()">
+
+                    <div class="feature-icon">
+                        ★
+                    </div>
+
+                    <span class="card-tag">
+                        FEEDBACK
+                    </span>
+
+                    <h3>Give Feedback</h3>
+
+                    <p>
+                        Rate your courses and faculty
+                        and share your suggestions.
+                    </p>
+
+                    <b>
+                        Start now →
+                    </b>
+
+                </div>
+
+
+                <div class="feature-card teal"
+                     onclick="showMyFeedback()">
+
+                    <div class="feature-icon">
+                        ✓
+                    </div>
+
+                    <span class="card-tag">
+                        HISTORY
+                    </span>
+
+                    <h3>My Feedback</h3>
+
+                    <p>
+                        View all your previously
+                        submitted feedback.
+                    </p>
+
+                    <b>
+                        View history →
+                    </b>
+
+                </div>
+
+
+                <div class="feature-card pink"
+                     onclick="openProfile()">
+
+                    <div class="feature-icon">
+                        ◉
+                    </div>
+
+                    <span class="card-tag">
+                        ACCOUNT
+                    </span>
+
+                    <h3>My Profile</h3>
+
+                    <p>
+                        View and update your
+                        student information.
+                    </p>
+
+                    <b>
+                        View profile →
+                    </b>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT -->
+
+            <div class="section-title recent-title">
+
+                <span>RECENT ACTIVITY</span>
+
+                <h2>Your latest feedback</h2>
+
+            </div>
+
+            <div id="studentRecent"
+                 class="recent-list">
+
+                <div class="empty-state">
+                    No feedback submitted yet.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEEDBACK FORM -->
+
+        <div id="studentFeedback"
+             class="page-section hidden">
+
+            <button class="back-button"
+                    onclick="showStudentHome()">
+                ← Dashboard
+            </button>
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    FEEDBACK
+                </span>
+
+                <h1>Share Your Experience</h1>
+
+                <p>
+                    Your feedback helps improve the learning experience.
+                </p>
+
+            </div>
+
+
+            <div class="feedback-layout">
+
+                <div class="feedback-form card-panel">
+
+                    <h2>Course Feedback</h2>
+
+                    <label>Student Name</label>
+
+                    <input id="feedbackName"
+                           readonly>
+
+
+                    <label>Register Number</label>
+
+                    <input id="feedbackReg"
+                           readonly>
+
+
+                    <label>Subject</label>
+
+                    <select id="feedbackSubject">
+
+                        <option value="">
+                            Select Subject
+                        </option>
+
+                        <option>
+                            Database Management Systems
+                        </option>
+
+                        <option>
+                            Web Technology
+                        </option>
+
+                        <option>
+                            Software Testing
+                        </option>
+
+                        <option>
+                            Cloud Computing
+                        </option>
+
+                        <option>
+                            Cyber Security
+                        </option>
+
+                    </select>
+
+
+                    <label>Faculty</label>
+
+                    <select id="feedbackFaculty">
+
+                        <option value="">
+                            Select Faculty
+                        </option>
+
+                        <option>
+                            Ms. Anitha
+                        </option>
+
+                        <option>
+                            Ms. Priya
+                        </option>
+
+                        <option>
+                            Dr. Kumar
+                        </option>
+
+                    </select>
+
+
+                    <label>Overall Rating</label>
+
+                    <div class="rating-stars">
+
+                        <button onclick="selectRating(1)"
+                                id="star1">
+                            ★
+                        </button>
+
+                        <button onclick="selectRating(2)"
+                                id="star2">
+                            ★
+                        </button>
+
+                        <button onclick="selectRating(3)"
+                                id="star3">
+                            ★
+                        </button>
+
+                        <button onclick="selectRating(4)"
+                                id="star4">
+                            ★
+                        </button>
+
+                        <button onclick="selectRating(5)"
+                                id="star5">
+                            ★
+                        </button>
+
+                    </div>
+
+                    <p id="ratingText">
+                        Select a rating
+                    </p>
+
+
+                    <label>Comments / Suggestions</label>
+
+                    <textarea
+                        id="feedbackComments"
+                        placeholder="Tell us about your experience...">
+                    </textarea>
+
+
+                    <button class="main-btn"
+                            onclick="submitFeedback()">
+                        Submit Feedback →
+                    </button>
+
+                </div>
+
+
+                <div class="feedback-side">
+
+                    <div class="quote-card">
+
+                        <div class="quote-icon">
+                            “
+                        </div>
+
+                        <h2>
+                            Your voice matters.
+                        </h2>
+
+                        <p>
+                            Honest feedback helps us
+                            create a better learning
+                            experience for everyone.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MY FEEDBACK -->
+
+        <div id="studentMyFeedback"
+             class="page-section hidden">
+
+            <button class="back-button"
+                    onclick="showStudentHome()">
+                ← Dashboard
+            </button>
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    HISTORY
+                </span>
+
+                <h1>My Feedback</h1>
+
+                <p>
+                    Your previously submitted feedback.
+                </p>
+
+            </div>
+
+            <div id="myFeedbackList">
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- ================= ADMIN DASHBOARD ================= -->
+
+<section id="adminDashboard"
+         class="dashboard hidden">
+
+    <aside class="sidebar admin-sidebar">
+
+        <div class="side-brand">
+
+            <div class="brand-mark">
+                SF
+            </div>
+
+            <div>
+                <strong>Admin</strong>
+                <span>Control Center</span>
+            </div>
+
+        </div>
+
+
+        <div class="side-menu">
+
+            <button class="side-item active"
+                    onclick="showAdminHome()">
+                <span>⌂</span>
+                Dashboard
+            </button>
+
+            <button class="side-item"
+                    onclick="showAdminStudents()">
+                <span>♙</span>
+                Students
+            </button>
+
+            <button class="side-item"
+                    onclick="showAdminFeedback()">
+                <span>✓</span>
+                Feedback
+            </button>
+
+            <button class="side-item"
+                    onclick="showSummary()">
+                <span>◈</span>
+                Analytics
+            </button>
+
+        </div>
+
+
+        <div class="side-bottom">
+
+            <button onclick="toggleTheme()">
+                ☾ Theme
+            </button>
+
+            <button onclick="logout()">
+                ⇥ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <!-- ADMIN HOME -->
+
+        <div id="adminHome">
+
+            <div class="top-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        ADMINISTRATION
+                    </span>
+
+                    <h1>
+                        Admin Dashboard
+                    </h1>
+
+                    <p>
+                        Monitor student feedback and system activity.
+                    </p>
+
+                </div>
+
+                <div class="admin-badge">
+                    ● Administrator
+                </div>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-box purple-bg">
+
+                    <span>REGISTERED STUDENTS</span>
+
+                    <strong id="studentCount">
+                        0
+                    </strong>
+
+                    <small>
+                        Active students
+                    </small>
+
+                </div>
+
+
+                <div class="stat-box teal-bg">
+
+                    <span>TOTAL FEEDBACK</span>
+
+                    <strong id="feedbackCount">
+                        0
+                    </strong>
+
+                    <small>
+                        Submissions
+                    </small>
+
+                </div>
+
+
+                <div class="stat-box pink-bg">
+
+                    <span>AVERAGE RATING</span>
+
+                    <strong id="averageRating">
+                        0.0
+                    </strong>
+
+                    <small>
+                        Out of 5
+                    </small>
+
+                </div>
+
+
+                <div class="stat-box dark-bg">
+
+                    <span>RATING SCORE</span>
+
+                    <strong id="ratingPercentage">
+                        0%
+                    </strong>
+
+                    <small>
+                        Overall score
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADMIN QUICK ACTIONS -->
+
+            <div class="section-title recent-title">
+
+                <span>MANAGEMENT</span>
+
+                <h2>Quick Actions</h2>
+
+            </div>
+
+
+            <div class="admin-action-grid">
+
+                <button onclick="showAdminStudents()">
+
+                    <span>♙</span>
+
+                    <div>
+                        <b>Registered Students</b>
+                        <small>View student records</small>
+                    </div>
+
+                </button>
+
+
+                <button onclick="showAdminFeedback()">
+
+                    <span>✓</span>
+
+                    <div>
+                        <b>Student Feedback</b>
+                        <small>View all submissions</small>
+                    </div>
+
+                </button>
+
+
+                <button onclick="showSummary()">
+
+                    <span>◈</span>
+
+                    <div>
+                        <b>Feedback Summary</b>
+                        <small>Analyse ratings</small>
+                    </div>
+
+                </button>
+
+            </div>
+
+
+            <!-- RECENT FEEDBACK -->
+
+            <div class="section-title recent-title">
+
+                <span>ACTIVITY</span>
+
+                <h2>Recent Feedback</h2>
+
+            </div>
+
+            <div id="adminRecent">
+            </div>
+
+        </div>
+
+
+        <!-- ADMIN STUDENTS -->
+
+        <div id="adminStudents"
+             class="page-section hidden">
+
+            <button class="back-button"
+                    onclick="showAdminHome()">
+                ← Dashboard
+            </button>
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    STUDENTS
+                </span>
+
+                <h1>
+                    Registered Students
+                </h1>
+
+            </div>
+
+            <div id="studentsTable">
+            </div>
+
+        </div>
+
+
+        <!-- ADMIN FEEDBACK -->
+
+        <div id="adminFeedback"
+             class="page-section hidden">
+
+            <button class="back-button"
+                    onclick="showAdminHome()">
+                ← Dashboard
+            </button>
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    FEEDBACK
+                </span>
+
+                <h1>
+                    Student Feedback
+                </h1>
+
+            </div>
+
+            <div id="adminFeedbackList">
+            </div>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div id="adminSummary"
+             class="page-section hidden">
+
+            <button class="back-button"
+                    onclick="showAdminHome()">
+                ← Dashboard
+            </button>
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    ANALYTICS
+                </span>
+
+                <h1>
+                    Feedback Summary
+                </h1>
+
+            </div>
+
+            <div id="summaryContent">
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- ================= PROFILE MODAL ================= -->
+
+<div id="profileModal"
+     class="modal hidden">
+
+    <div class="modal-card">
+
+        <button class="close-modal"
+                onclick="closeProfile()">
+            ×
+        </button>
+
+        <div class="brand-mark small">
+            SF
+        </div>
+
+        <h2>
+            My Profile
+        </h2>
+
+        <p>
+            Update your student information.
+        </p>
+
+
+        <label>Name</label>
+
+        <input id="editName">
+
+
+        <label>Register Number</label>
+
+        <input id="editReg">
+
+
+        <label>Department</label>
+
+        <input id="editDepartment">
+
+
+        <label>Email</label>
+
+        <input id="editEmail">
+
+
+        <button class="main-btn"
+                onclick="saveProfile()">
+            Save Changes
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
